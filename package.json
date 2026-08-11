@@ -1,6 +1,6 @@
 {
   "name": "kalai-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Sistema de diseño compartido de Kalai Analytics: tokens, tema claro/oscuro, íconos y componentes base para las apps de Coach Data y Regatta RC.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
