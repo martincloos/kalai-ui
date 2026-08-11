@@ -15,6 +15,14 @@ export {
   VenueIcon,
   CodeIcon,
   ChevronRightIcon,
+  ChevronLeftIcon,
+  MapIcon,
+  FlagIcon,
+  TrashIcon,
+  HomeIcon,
+  ArchiveIcon,
+  CheckIcon,
+  PlusIcon,
   DirectionArrowIcon,
 } from './icons/LineIcons'
 export type { IconProps } from './icons/types'
@@ -32,3 +40,4 @@ export { Slider } from './components/Slider'
 export { CompassDial } from './components/CompassDial'
 export { Avatar } from './components/Avatar'
 export { ListRow } from './components/ListRow'
+export { TextField } from './components/TextField'

@@ -113,6 +113,75 @@ export function ChevronRightIcon({ size = 16, color = '#000' }: IconProps) {
   )
 }
 
+export function ChevronLeftIcon({ size = 16, color = '#000' }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round">
+      <Path d="M15 6l-6 6 6 6" />
+    </Svg>
+  )
+}
+
+export function MapIcon({ size = 24, color = '#000' }: IconProps) {
+  return (
+    <Svg {...base(size)} stroke={color}>
+      <Path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
+      <Path d="M9 4v14M15 6v14" />
+    </Svg>
+  )
+}
+
+export function FlagIcon({ size = 24, color = '#000' }: IconProps) {
+  return (
+    <Svg {...base(size)} stroke={color}>
+      <Path d="M5 21V4" />
+      <Path d="M5 5l13-1-3 5 3 5-13 1" />
+    </Svg>
+  )
+}
+
+export function TrashIcon({ size = 20, color = '#000' }: IconProps) {
+  return (
+    <Svg {...base(size)} stroke={color}>
+      <Path d="M4 7h16" />
+      <Path d="M9 7V4h6v3M6 7l1 13h10l1-13" />
+    </Svg>
+  )
+}
+
+export function HomeIcon({ size = 24, color = '#000' }: IconProps) {
+  return (
+    <Svg {...base(size)} stroke={color}>
+      <Path d="M3 12l9-8 9 8" />
+      <Path d="M5 10v10h14V10" />
+    </Svg>
+  )
+}
+
+export function ArchiveIcon({ size = 24, color = '#000' }: IconProps) {
+  return (
+    <Svg {...base(size)} stroke={color}>
+      <Path d="M3 4h18v17H3z" />
+      <Path d="M3 9h18" />
+    </Svg>
+  )
+}
+
+export function CheckIcon({ size = 18, color = '#000' }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+      <Path d="M4 12l6 6L20 6" />
+    </Svg>
+  )
+}
+
+export function PlusIcon({ size = 18, color = '#000' }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round">
+      <Path d="M12 5v14M5 12h14" />
+    </Svg>
+  )
+}
+
 /** Flecha de dirección (viento/corriente). `fromDegrees` sigue la convención del proyecto: dirección de origen, la flecha apunta hacia donde va (+180°). */
 export function DirectionArrowIcon({ size = 24, color = '#000', fromDegrees = 0 }: IconProps & { fromDegrees?: number }) {
   return (
