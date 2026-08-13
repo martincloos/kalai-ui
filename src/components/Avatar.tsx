@@ -1,5 +1,5 @@
-import React from 'react'
-import { View, Text } from 'react-native'
+import React, { useState } from 'react'
+import { View, Text, Image } from 'react-native'
 import { useTheme } from '../theme/ThemeProvider'
 import type { AppAccent } from '../theme/tokens'
 
@@ -8,11 +8,14 @@ interface AvatarProps {
   initials: string
   size?: number
   accent?: AppAccent
+  /** Foto de perfil, si el usuario subió una. Si falta o falla la carga, se muestran las iniciales. */
+  imageUri?: string | null
 }
 
-export function Avatar({ initials, size = 68, accent = 'A' }: AvatarProps) {
+export function Avatar({ initials, size = 68, accent = 'A', imageUri }: AvatarProps) {
   const { colors } = useTheme()
   const accentColor = accent === 'A' ? colors.accentA : colors.accentR
+  const [imageFailed, setImageFailed] = useState(false)
 
   return (
     <View
@@ -25,9 +28,14 @@ export function Avatar({ initials, size = 68, accent = 'A' }: AvatarProps) {
         borderColor: accentColor,
         alignItems: 'center',
         justifyContent: 'center',
+        overflow: 'hidden',
       }}
     >
-      <Text style={{ fontWeight: '800', fontSize: Math.round(size * 0.32), color: colors.text }}>{initials}</Text>
+      {imageUri && !imageFailed ? (
+        <Image source={{ uri: imageUri }} style={{ width: size, height: size }} onError={() => setImageFailed(true)} />
+      ) : (
+        <Text style={{ fontWeight: '800', fontSize: Math.round(size * 0.32), color: colors.text }}>{initials}</Text>
+      )}
     </View>
   )
 }
