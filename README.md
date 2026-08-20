@@ -9,6 +9,10 @@ Referencia visual completa (mockups, las dos apps lado a lado, el
 razonamiento detrás de cada decisión): ver el artifact "Kalai Analytics —
 Sistema de diseño" del proyecto Coach Data.
 
+Parte de **Kalai Analytics** — ver [`../KALAI-ANALYTICS.md`](../KALAI-ANALYTICS.md)
+y [`../ROADMAP.md`](../ROADMAP.md) en el repo raíz `sailing-analytics`,
+asumiendo la estructura de carpetas descripta en su README.
+
 ## Instalación
 
 Desde el repo de la app (Coach Data o Regatta RC):
