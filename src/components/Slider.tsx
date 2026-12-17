@@ -25,7 +25,7 @@ export function Slider({ value, minimumValue, maximumValue, step, onValueChange,
       step={step}
       onValueChange={onValueChange}
       minimumTrackTintColor={accentColor}
-      maximumTrackTintColor={colors.surface2}
+      maximumTrackTintColor={colors.line}
       thumbTintColor={accentColor}
     />
   )

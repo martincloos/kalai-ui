@@ -14,7 +14,7 @@ interface ListRowProps {
 }
 
 export function ListRow({ icon, title, subtitle, trailing, onPress, disabled }: ListRowProps) {
-  const { colors, radii } = useTheme()
+  const { colors, radii, fonts } = useTheme()
 
   return (
     <Pressable
@@ -34,8 +34,8 @@ export function ListRow({ icon, title, subtitle, trailing, onPress, disabled }: 
     >
       {icon}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text }}>{title}</Text>
-        {subtitle ? <Text style={{ fontSize: 12.5, color: colors.textDim }}>{subtitle}</Text> : null}
+        <Text style={{ fontSize: 16, fontFamily: fonts.semibold, color: colors.text }}>{title}</Text>
+        {subtitle ? <Text style={{ fontSize: 14, fontFamily: fonts.regular, color: colors.textDim }}>{subtitle}</Text> : null}
       </View>
       {trailing !== undefined ? trailing : onPress ? <ChevronRightIcon size={18} color={colors.textDim} /> : null}
     </Pressable>

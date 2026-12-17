@@ -1,4 +1,4 @@
-export { colors, radii, spacing } from './theme/tokens'
+export { colors, radii, spacing, fonts, fontFor, numeric } from './theme/tokens'
 export type { ThemeMode, ThemeColors, AppAccent } from './theme/tokens'
 export { ThemeProvider, useTheme } from './theme/ThemeProvider'
 

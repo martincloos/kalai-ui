@@ -16,12 +16,14 @@ interface SegmentedControlProps<T extends string> {
 }
 
 export function SegmentedControl<T extends string>({ options, value, onChange, accent = 'A' }: SegmentedControlProps<T>) {
-  const { colors, radii } = useTheme()
-  const accentColor = accent === 'A' ? colors.accentA : colors.accentR
-  const onAccent = accent === 'A' ? colors.onAccentA : colors.onAccentR
+  const { colors, radii, fonts } = useTheme()
+  // Elegido = tinta llena, como los controles de velocidad de Analysis App.
+  void accent
+  const accentColor = colors.text
+  const onAccent = colors.bg
 
   return (
-    <View style={{ flexDirection: 'row', backgroundColor: colors.surface2, borderRadius: radii.sm, padding: 3 }}>
+    <View style={{ flexDirection: 'row', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: radii.sm, padding: 3 }}>
       {options.map((opt) => {
         const on = opt.value === value
         return (
@@ -31,12 +33,14 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
             style={{
               flex: 1,
               alignItems: 'center',
-              paddingVertical: 8,
-              borderRadius: Math.max(radii.sm - 3, 0),
+              paddingVertical: 10,
+              minHeight: 38,
+              justifyContent: 'center',
+              borderRadius: radii.xs,
               backgroundColor: on ? accentColor : 'transparent',
             }}
           >
-            <Text style={{ fontSize: 12, fontWeight: '700', color: on ? onAccent : colors.textDim }}>{opt.label}</Text>
+            <Text style={{ fontSize: 14, fontFamily: fonts.semibold, color: on ? onAccent : colors.textDim }}>{opt.label}</Text>
           </Pressable>
         )
       })}

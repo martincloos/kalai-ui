@@ -55,9 +55,29 @@ function Screen() {
 }
 ```
 
-`ThemeProvider` sigue `useColorScheme()` de React Native automáticamente
-— oscuro ("Profundo") y claro ("Nórdico") son el mismo set de tokens con
-dos valores, no dos temas separados.
+`ThemeProvider` sigue `useColorScheme()` de React Native: de día salvo que
+el sistema pida modo oscuro. Día y noche son el mismo set de tokens con dos
+valores, no dos temas separados.
+
+### Carta de regata (desde 0.4.0)
+
+Los valores siguen [`DESIGN.md`](../DESIGN.md) del repo raíz: tinta navy
+`#0e1d33` sobre blanco, un solo acento (naranja boya `#ff5b14`, y
+`accentInk` `#c93e00` para texto chico), datos en azul carta, rojo y verde
+solo para las amuras (`babor`/`estribor`), radios 4/6/10 y Barlow.
+
+- **Fuentes**: kalai-ui usa los nombres de `@expo-google-fonts/barlow` y
+  `@expo-google-fonts/barlow-condensed` (`fonts.regular`, `fonts.bold`,
+  `fonts.numBold`…). La app tiene que cargarlas con `useFonts` antes de
+  montar nada. Con fuentes propias no se usa `fontWeight`: `fontFor(peso)`
+  devuelve la familia de cada peso.
+- **Lecturas numéricas**: `numeric` (Barlow Condensed tabular) para rumbos,
+  velocidades y horas.
+- `accentR` es el mismo naranja que `accentA` (las apps se distinguen por el
+  nombre); `senal` `#f5c400` es el segundo acento, solo en Regatta RC.
+- Cambio visible para Regatta RC al actualizar el pin: `Chip` y
+  `SegmentedControl` elegidos pasan a tinta llena, los botones secundarios a
+  borde, y todo a Barlow (Regatta RC tiene que cargar las fuentes).
 
 `accent="A"` es el acento de Coach Data (teal), `accent="R"` el de
 Regatta RC (ámbar/terracota) — es el único parámetro que cambia entre

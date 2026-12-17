@@ -16,7 +16,7 @@ interface PillProps {
  * alcanza para leer el estado de un vistazo sin competir con el acento.
  */
 export function Pill({ label, tone = 'neutral' }: PillProps) {
-  const { colors } = useTheme()
+  const { colors, radii, fonts } = useTheme()
   const toneColor = tone === 'good' ? colors.good : tone === 'warn' ? colors.warn : tone === 'bad' ? colors.bad : colors.textDim
 
   return (
@@ -28,13 +28,13 @@ export function Pill({ label, tone = 'neutral' }: PillProps) {
         backgroundColor: colors.surface2,
         borderColor: colors.line,
         borderWidth: 1,
-        borderRadius: 999,
+        borderRadius: radii.xs,
         paddingVertical: 5,
         paddingHorizontal: tone === 'neutral' ? 10 : 8,
       }}
     >
       {tone !== 'neutral' && <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: toneColor }} />}
-      <Text style={{ color: toneColor, fontSize: 10.5, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: toneColor, fontSize: 13, fontFamily: fonts.semibold }}>{label}</Text>
     </View>
   )
 }

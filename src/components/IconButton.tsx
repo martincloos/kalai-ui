@@ -14,7 +14,7 @@ export function IconButton({ children, size = 34, ...rest }: IconButtonProps) {
       style={({ pressed }) => ({
         width: size,
         height: size,
-        borderRadius: radii.sm - 2,
+        borderRadius: radii.sm,
         backgroundColor: colors.surface2,
         borderWidth: 1,
         borderColor: colors.line,

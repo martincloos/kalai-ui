@@ -11,9 +11,11 @@ interface ChipProps {
 }
 
 export function Chip({ label, selected, accent = 'A', onPress }: ChipProps) {
-  const { colors } = useTheme()
-  const accentColor = accent === 'A' ? colors.accentA : colors.accentR
-  const onAccent = accent === 'A' ? colors.onAccentA : colors.onAccentR
+  const { colors, radii, fonts } = useTheme()
+  // Elegido = tinta llena (se lee al sol); el acento queda para la acción principal.
+  void accent
+  const accentColor = colors.text
+  const onAccent = colors.bg
 
   return (
     <Pressable
@@ -21,13 +23,15 @@ export function Chip({ label, selected, accent = 'A', onPress }: ChipProps) {
       style={{
         paddingVertical: 9,
         paddingHorizontal: 14,
-        borderRadius: 999,
+        borderRadius: radii.xs,
+        minHeight: 40,
+        justifyContent: 'center',
         backgroundColor: selected ? accentColor : colors.surface,
         borderWidth: selected ? 0 : 1,
         borderColor: colors.line,
       }}
     >
-      <Text style={{ fontSize: 12, fontWeight: '700', color: selected ? onAccent : colors.text }}>{label}</Text>
+      <Text style={{ fontSize: 15, fontFamily: fonts.semibold, color: selected ? onAccent : colors.text }}>{label}</Text>
     </Pressable>
   )
 }
