@@ -12,11 +12,11 @@ interface TextFieldProps extends TextInputProps {
  * lo que genuinamente no tiene alternativa sin teclado.
  */
 export function TextField({ label, style, ...rest }: TextFieldProps) {
-  const { colors, radii } = useTheme()
+  const { colors, radii, fonts } = useTheme()
 
   return (
     <View style={{ gap: 6 }}>
-      {label ? <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>{label}</Text> : null}
+      {label ? <Text style={{ fontSize: 14, fontFamily: fonts.semibold, color: colors.text }}>{label}</Text> : null}
       <TextInput
         placeholderTextColor={colors.textDim}
         style={[
@@ -28,6 +28,7 @@ export function TextField({ label, style, ...rest }: TextFieldProps) {
             paddingHorizontal: 16,
             paddingVertical: 15,
             fontSize: 16,
+            fontFamily: fonts.regular,
             color: colors.text,
           },
           style,

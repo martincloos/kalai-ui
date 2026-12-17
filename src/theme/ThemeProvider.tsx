@@ -1,12 +1,13 @@
 import React, { createContext, useContext, useMemo } from 'react'
 import { useColorScheme } from 'react-native'
-import { colors, radii, spacing, ThemeMode, ThemeColors } from './tokens'
+import { colors, radii, spacing, fonts, ThemeMode, ThemeColors } from './tokens'
 
 interface ThemeContextValue {
   mode: ThemeMode
   colors: ThemeColors
   radii: typeof radii
   spacing: typeof spacing
+  fonts: typeof fonts
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
@@ -19,8 +20,9 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({ children, forceMode }: ThemeProviderProps) {
   const systemScheme = useColorScheme()
-  const mode: ThemeMode = forceMode ?? (systemScheme === 'light' ? 'light' : 'dark')
-  const value = useMemo(() => ({ mode, colors: colors[mode], radii, spacing }), [mode])
+  // De día por defecto (se lee al sol): solo noche si el sistema lo pide.
+  const mode: ThemeMode = forceMode ?? (systemScheme === 'dark' ? 'dark' : 'light')
+  const value = useMemo(() => ({ mode, colors: colors[mode], radii, spacing, fonts }), [mode])
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 

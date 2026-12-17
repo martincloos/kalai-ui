@@ -19,7 +19,7 @@ interface CompassDialProps {
  * offsets de página. Probar en iPhone antes de confiar en el gesto.
  */
 export function CompassDial({ value, onChange, size = 150, accent = 'A' }: CompassDialProps) {
-  const { colors } = useTheme()
+  const { colors, fonts } = useTheme()
   const accentColor = accent === 'A' ? colors.accentA : colors.accentR
   const center = size / 2
   const r = center - 13
@@ -49,16 +49,16 @@ export function CompassDial({ value, onChange, size = 150, accent = 'A' }: Compa
     <View style={{ width: size, height: size }} {...panResponder.panHandlers}>
       <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         <Circle cx={center} cy={center} r={r} fill="none" stroke={colors.line} strokeWidth={2} />
-        <SvgText x={center} y={center - r + 11} textAnchor="middle" fontSize={10} fontWeight="700" fill={colors.textDim}>
+        <SvgText x={center} y={center - r + 11} textAnchor="middle" fontSize={11} fontFamily={fonts.bold} fill={colors.textDim}>
           N
         </SvgText>
-        <SvgText x={center + r - 3} y={center + 4} textAnchor="middle" fontSize={10} fontWeight="700" fill={colors.textDim}>
+        <SvgText x={center + r - 3} y={center + 4} textAnchor="middle" fontSize={11} fontFamily={fonts.bold} fill={colors.textDim}>
           E
         </SvgText>
-        <SvgText x={center} y={center + r - 3} textAnchor="middle" fontSize={10} fontWeight="700" fill={colors.textDim}>
+        <SvgText x={center} y={center + r - 3} textAnchor="middle" fontSize={11} fontFamily={fonts.bold} fill={colors.textDim}>
           S
         </SvgText>
-        <SvgText x={center - r + 3} y={center + 4} textAnchor="middle" fontSize={10} fontWeight="700" fill={colors.textDim}>
+        <SvgText x={center - r + 3} y={center + 4} textAnchor="middle" fontSize={11} fontFamily={fonts.bold} fill={colors.textDim}>
           O
         </SvgText>
         <Line x1={center} y1={center} x2={handleX} y2={handleY} stroke={accentColor} strokeWidth={3} strokeLinecap="round" />

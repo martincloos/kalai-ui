@@ -16,11 +16,12 @@ interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> {
 }
 
 export function Button({ label, variant = 'secondary', accent = 'A', block, loading, disabled, style, ...rest }: ButtonProps) {
-  const { colors, radii } = useTheme()
+  const { colors, radii, fonts } = useTheme()
   const accentColor = accent === 'A' ? colors.accentA : colors.accentR
   const onAccent = accent === 'A' ? colors.onAccentA : colors.onAccentR
 
-  const bg = variant === 'primary' ? accentColor : variant === 'outline-danger' ? 'transparent' : colors.surface2
+  // Principal: fondo boya, texto blanco. Secundaria: borde línea, texto tinta.
+  const bg = variant === 'primary' ? accentColor : 'transparent'
   const textColor = variant === 'primary' ? onAccent : variant === 'outline-danger' ? colors.bad : colors.text
 
   return (
@@ -29,8 +30,9 @@ export function Button({ label, variant = 'secondary', accent = 'A', block, load
       style={({ pressed }) => [
         {
           backgroundColor: bg,
-          borderColor: variant === 'outline-danger' ? colors.line : 'transparent',
-          borderWidth: variant === 'outline-danger' ? 1 : 0,
+          borderColor: variant === 'primary' ? 'transparent' : colors.line,
+          borderWidth: variant === 'primary' ? 0 : 1,
+          minHeight: 44,
           borderRadius: radii.sm,
           paddingVertical: block ? 15 : 10,
           paddingHorizontal: 16,
@@ -46,7 +48,7 @@ export function Button({ label, variant = 'secondary', accent = 'A', block, load
       {loading ? (
         <ActivityIndicator color={textColor} />
       ) : (
-        <Text style={{ color: textColor, fontWeight: '700', fontSize: block ? 14.5 : 13.5 }}>{label}</Text>
+        <Text style={{ color: textColor, fontFamily: fonts.bold, fontSize: block ? 16 : 15 }}>{label}</Text>
       )}
     </Pressable>
   )

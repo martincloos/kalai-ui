@@ -13,7 +13,7 @@ interface AvatarProps {
 }
 
 export function Avatar({ initials, size = 68, accent = 'A', imageUri }: AvatarProps) {
-  const { colors } = useTheme()
+  const { colors, fonts } = useTheme()
   const accentColor = accent === 'A' ? colors.accentA : colors.accentR
   const [imageFailed, setImageFailed] = useState(false)
 
@@ -34,7 +34,7 @@ export function Avatar({ initials, size = 68, accent = 'A', imageUri }: AvatarPr
       {imageUri && !imageFailed ? (
         <Image source={{ uri: imageUri }} style={{ width: size, height: size }} onError={() => setImageFailed(true)} />
       ) : (
-        <Text style={{ fontWeight: '800', fontSize: Math.round(size * 0.32), color: colors.text }}>{initials}</Text>
+        <Text style={{ fontFamily: fonts.bold, fontSize: Math.round(size * 0.32), color: colors.text }}>{initials}</Text>
       )}
     </View>
   )
