@@ -19,8 +19,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
   const { colors, radii, fonts } = useTheme()
   // Elegido = tinta llena, como los controles de velocidad de Analysis App.
   void accent
-  const accentColor = colors.text
-  const onAccent = colors.bg
+  const accentColor = colors.tint
+  const onAccent = colors.onTint
 
   return (
     <View style={{ flexDirection: 'row', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: radii.sm, padding: 3 }}>

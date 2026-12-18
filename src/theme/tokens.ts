@@ -11,10 +11,16 @@ export interface ThemeColors {
   textDim: string
   /** Texto apagado: rótulos chicos, horas de una lista. */
   textFaint: string
-  /** Acento único (naranja boya): acción principal, boyas, lo que más importa. */
+  /** Botón principal. De día azul; de noche naranja boya (es el único naranja de la pantalla). */
+  primary: string
+  onPrimary: string
+  /** Links, íconos, pestaña activa, lo elegido, sliders. De día azul; de noche blanco. Nunca naranja. */
+  tint: string
+  onTint: string
+  /** Toque naranja boya: solo lo que está vivo (última lectura de viento, medición o timer en curso) y las boyas. */
   accentA: string
   onAccentA: string
-  /** Naranja para texto chico sobre el fondo (el boya puro no se lee al sol). */
+  /** Naranja para texto chico: avisos y errores (el boya puro no se lee al sol). */
   accentInk: string
   /** Regatta RC usa el mismo acento que Coach Data: las apps se distinguen por el nombre. */
   accentR: string
@@ -24,7 +30,7 @@ export interface ThemeColors {
   onSenal: string
   /** Datos: curva de viento, series, precisión buena. */
   carta: string
-  /** Corriente en mapas y gráficos; campos de marca. */
+  /** Corriente en gráficos y flechas; campos de marca. */
   navy: string
   /** Solo amura babor. */
   babor: string
@@ -37,13 +43,16 @@ export interface ThemeColors {
 
 /**
  * "Carta de regata" (DESIGN.md en el repo raíz). "light" es el tema de día,
- * el principal: se lee al sol. "dark" es el de noche (madrugada, atardecer),
- * navy profundo, nunca negro. Los mismos nombres de token con dos juegos de
- * valores.
+ * el principal: blanco con azul, se lee al sol. "dark" es el de noche: negro
+ * con naranja y grises neutros, sin nada de azul (pedido de Martín,
+ * 2026-12-18: naranja sobre navy no combinaba). Los mismos nombres de token
+ * con dos juegos de valores.
  *
- * Rojo y verde quedan reservados para las amuras (`babor`/`estribor`): un
- * error no es rojo sino naranja boya oscuro (`bad`), y "bien" es azul carta
- * (`good`).
+ * El naranja se usa poco: el botón principal de noche, lo que está vivo
+ * (`accentA`) y los avisos (`warn`/`bad`). Para todo lo demás que se toca o
+ * está elegido va `tint`.
+ *
+ * Rojo y verde quedan reservados para las amuras (`babor`/`estribor`).
  */
 export const colors: Record<ThemeMode, ThemeColors> = {
   light: {
@@ -53,7 +62,11 @@ export const colors: Record<ThemeMode, ThemeColors> = {
     line: '#d9e1e8',
     text: '#0e1d33',
     textDim: '#4f5f73',
-    textFaint: '#8a97a8',
+    textFaint: '#66748a',
+    primary: '#17508a',
+    onPrimary: '#ffffff',
+    tint: '#17508a',
+    onTint: '#ffffff',
     accentA: '#ff5b14',
     onAccentA: '#ffffff',
     accentInk: '#c93e00',
@@ -70,25 +83,29 @@ export const colors: Record<ThemeMode, ThemeColors> = {
     bad: '#c93e00',
   },
   dark: {
-    bg: '#0a1626',
-    surface: '#102038',
-    surface2: '#16294a',
-    line: '#24395a',
-    text: '#eef4f8',
-    textDim: '#a3b3c6',
-    textFaint: '#6f8299',
+    bg: '#000000',
+    surface: '#141414',
+    surface2: '#242424',
+    line: '#3a3a3a',
+    text: '#f5f5f5',
+    textDim: '#b8b8b8',
+    textFaint: '#8a8a8a',
+    primary: '#ff5b14',
+    onPrimary: '#000000',
+    tint: '#f5f5f5',
+    onTint: '#000000',
     accentA: '#ff5b14',
-    onAccentA: '#ffffff',
+    onAccentA: '#000000',
     accentInk: '#ff8a52',
     accentR: '#ff5b14',
-    onAccentR: '#ffffff',
+    onAccentR: '#000000',
     senal: '#f5c400',
-    onSenal: '#0e1d33',
-    carta: '#7fb3dc',
-    navy: '#cfe2ec',
+    onSenal: '#000000',
+    carta: '#d6d6d6',
+    navy: '#a3a3a3',
     babor: '#ff5a6e',
     estribor: '#3ccf8a',
-    good: '#7fb3dc',
+    good: '#f5f5f5',
     warn: '#ff8a52',
     bad: '#ff8a52',
   },
@@ -142,5 +159,5 @@ export const numeric: TextStyle = {
   fontVariant: ['tabular-nums'],
 }
 
-/** A = Coach Data, R = Regatta RC. Cada app pasa la suya a los componentes que aceptan `accent`. */
+/** A = Coach Data, R = Regatta RC. Hoy las dos se ven igual; los componentes lo aceptan por compatibilidad. */
 export type AppAccent = 'A' | 'R'

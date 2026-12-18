@@ -15,7 +15,8 @@ interface SliderProps {
 /** Wrapper delgado sobre @react-native-community/slider (ya es dependencia de apps/mobile) con los colores del theme. */
 export function Slider({ value, minimumValue, maximumValue, step, onValueChange, accent = 'A' }: SliderProps) {
   const { colors } = useTheme()
-  const accentColor = accent === 'A' ? colors.accentA : colors.accentR
+  void accent
+  const accentColor = colors.tint
 
   return (
     <RNSlider

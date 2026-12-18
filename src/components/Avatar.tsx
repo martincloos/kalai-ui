@@ -14,7 +14,8 @@ interface AvatarProps {
 
 export function Avatar({ initials, size = 68, accent = 'A', imageUri }: AvatarProps) {
   const { colors, fonts } = useTheme()
-  const accentColor = accent === 'A' ? colors.accentA : colors.accentR
+  void accent
+  const accentColor = colors.tint
   const [imageFailed, setImageFailed] = useState(false)
 
   return (

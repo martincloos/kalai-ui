@@ -59,12 +59,21 @@ function Screen() {
 el sistema pida modo oscuro. Día y noche son el mismo set de tokens con dos
 valores, no dos temas separados.
 
-### Carta de regata (desde 0.4.0)
+### Carta de regata (desde 0.4.0, paleta por modo desde 0.5.0)
 
-Los valores siguen [`DESIGN.md`](../DESIGN.md) del repo raíz: tinta navy
-`#0e1d33` sobre blanco, un solo acento (naranja boya `#ff5b14`, y
-`accentInk` `#c93e00` para texto chico), datos en azul carta, rojo y verde
-solo para las amuras (`babor`/`estribor`), radios 4/6/10 y Barlow.
+Los valores siguen [`DESIGN.md`](../DESIGN.md) del repo raíz. De día, blanco
+con azul; de noche, negro con naranja y grises neutros. Rojo y verde solo
+para las amuras (`babor`/`estribor`), radios 4/6/10 y Barlow.
+
+Qué token va en cada cosa:
+
+- `primary`/`onPrimary`: botón principal. Azul de día, naranja de noche.
+- `tint`/`onTint`: links, íconos, pestaña activa, lo elegido, sliders. Azul de
+  día, blanco de noche. Nunca naranja.
+- `accentA`: toque naranja, solo para lo que está vivo (última lectura de
+  viento, medición o timer en curso) y las boyas.
+- `accentInk`, `warn`, `bad`: naranja para texto de avisos y errores. Lo
+  destructivo (borrar, finalizar) va en tinta: avisa el texto, no el color.
 
 - **Fuentes**: kalai-ui usa los nombres de `@expo-google-fonts/barlow` y
   `@expo-google-fonts/barlow-condensed` (`fonts.regular`, `fonts.bold`,
@@ -79,9 +88,8 @@ solo para las amuras (`babor`/`estribor`), radios 4/6/10 y Barlow.
   `SegmentedControl` elegidos pasan a tinta llena, los botones secundarios a
   borde, y todo a Barlow (Regatta RC tiene que cargar las fuentes).
 
-`accent="A"` es el acento de Coach Data (teal), `accent="R"` el de
-Regatta RC (ámbar/terracota) — es el único parámetro que cambia entre
-apps en casi todos los componentes.
+`accent="A"` (Coach Data) y `accent="R"` (Regatta RC) hoy se ven igual: los
+componentes usan `primary` y `tint`. La prop queda por compatibilidad.
 
 ## Qué falta probar
 

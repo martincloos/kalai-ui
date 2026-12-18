@@ -17,12 +17,12 @@ interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> {
 
 export function Button({ label, variant = 'secondary', accent = 'A', block, loading, disabled, style, ...rest }: ButtonProps) {
   const { colors, radii, fonts } = useTheme()
-  const accentColor = accent === 'A' ? colors.accentA : colors.accentR
-  const onAccent = accent === 'A' ? colors.onAccentA : colors.onAccentR
+  void accent
 
-  // Principal: fondo boya, texto blanco. Secundaria: borde línea, texto tinta.
-  const bg = variant === 'primary' ? accentColor : 'transparent'
-  const textColor = variant === 'primary' ? onAccent : variant === 'outline-danger' ? colors.bad : colors.text
+  // Principal: azul de día, naranja de noche. El resto, borde línea y texto
+  // tinta: lo destructivo lo avisan el texto y la confirmación, no el color.
+  const bg = variant === 'primary' ? colors.primary : 'transparent'
+  const textColor = variant === 'primary' ? colors.onPrimary : colors.text
 
   return (
     <Pressable
