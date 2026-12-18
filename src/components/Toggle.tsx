@@ -12,8 +12,9 @@ interface ToggleProps {
 
 export function Toggle({ value, onValueChange, accent = 'A', disabled }: ToggleProps) {
   const { colors } = useTheme()
-  const accentColor = accent === 'A' ? colors.accentA : colors.accentR
-  const onAccent = accent === 'A' ? colors.onAccentA : colors.onAccentR
+  void accent
+  const accentColor = colors.tint
+  const onAccent = colors.onTint
 
   return (
     <Pressable

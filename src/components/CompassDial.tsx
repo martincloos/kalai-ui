@@ -20,7 +20,8 @@ interface CompassDialProps {
  */
 export function CompassDial({ value, onChange, size = 150, accent = 'A' }: CompassDialProps) {
   const { colors, fonts } = useTheme()
-  const accentColor = accent === 'A' ? colors.accentA : colors.accentR
+  void accent
+  const accentColor = colors.tint
   const center = size / 2
   const r = center - 13
 
